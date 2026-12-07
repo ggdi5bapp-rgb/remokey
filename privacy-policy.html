@@ -15,12 +15,13 @@
 
 <section id="en">
 <h1>Remokey — Privacy Policy</h1>
-<p class="muted">Developer: GG-Di5B · Effective date: 19 November 2026</p>
+<p class="muted">Developer: GG-Di5B · Effective date: 7 December 2026 (version 2.7.0)</p>
 
 <p>Remokey (Android app <code>com.ggdi5b.remokey</code> and the companion Windows program Remokey.exe) lets you control your own computer from your phone. This policy explains what data the app handles.</p>
 
-<h2>We do not collect your data</h2>
-<p>The app has no accounts, no analytics, no advertising and no tracking. The developer does not run any server that receives your data and does not collect, store, sell or share personal information.</p>
+<h2>The developer does not collect your data</h2>
+<p>The app has no accounts, no advertising and no tracking, and the developer runs no analytics of its own (the diagnostics of the Google QR scanner are described below). The developer does not run any server that receives your data and does not collect, store, sell or share personal information.</p>
+<p><b>Google ML Kit (QR scanning).</b> If you choose “Scan QR from the PC screen”, the scanner is provided by Google Play services (Google Code Scanner): Google shows its own camera screen and Remokey receives only the text of the code. The Google library sends Google technical diagnostics about the scanner (device model, Android and app version, whether a scan succeeded, performance). The content of the QR code and camera images are not part of it. Connecting with a PIN does not use the scanner. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2>Data that stays between your phone and your PC</h2>
 <ul>
@@ -28,6 +29,11 @@
 <li><b>Commands and content you choose to send</b> — mouse and keyboard input, text, clipboard, files, screen images, PC webcam images, PC sound, system metrics, “now playing” information — travel directly between your phone and your own PC over your local network.</li>
 <li><b>PC webcam</b> viewing is off by default and can only be enabled in the Windows program on the PC itself. While the phone is viewing, the PC shows a notification. Webcam images are not recorded or stored.</li>
 <li><b>Files</b> you download from your PC are saved to the phone's “Download/Remokey” folder. Files you send are saved on your PC.</li>
+<li><b>Home-screen widget and quick tiles</b> are off until you set them up in the app. The PC address and device key they use are stored only on the phone, encrypted with an Android Keystore key.</li>
+<li><b>Shared clipboard.</b> Text copied on the PC goes to the phone's clipboard automatically only while “Notifications on PC” is on and the phone has the “Clipboard” permission (on by default only for a phone's first pairing; can be turned off in the island settings). From the phone to the PC, text goes only by your action: the “Clipboard to PC” button or tile, the button in the “Keep connection” notification, or “Share → Remokey”.</li>
+<li><b>App icons</b> — from the apps you selected for “Notifications on PC”, at most once an hour per app (a small 64×64 image), so the island on the PC shows real icons. Kept on the PC in memory only.</li>
+<li><b>Verification codes</b> — if a notification from a selected app contains a code (4–8 digits next to the word “code”), the phone sends it in a separate field and replaces the notification text with “Code ••••”. The PC keeps the code in memory for up to 10 minutes and never writes it to the log or clipboard history; a locked PC does not accept it. Can be turned off on the PC island (“Events → Codes from messages”).</li>
+<li><b>Notifications on PC</b> are off by default. Only if you turn them on, grant Android's notification access and select apps, the app name, title and text of notifications from those apps, the phone's battery level and (optionally) the title and artist of playing music are sent to your own PC. Banking apps and confirmation codes are not sent unless you allow it separately. On the PC they are kept only in memory (up to 50, never written to disk), and if the PC is locked the text is not kept at all. From the PC you can reply, dismiss, control music or make the phone ring (“Find phone”). “Turn everything off” erases the setting, the selected apps and the key.</li>
 </ul>
 
 <h2>How the connection is protected</h2>
@@ -42,13 +48,21 @@
 <h2>Optional internet mode</h2>
 <p>If you turn on “Internet access” in the Windows program, traffic travels over HTTPS from your phone to Cloudflare and then through an encrypted tunnel (cloudflared) from Cloudflare to your PC (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>). The HTTPS connection ends at Cloudflare, but the content stays encrypted with the device key all the way from the phone to the PC (see above), so Cloudflare cannot read or alter it. Cloudflare can technically see only metadata: when and how much data is transferred and the type of command. To let the phone find the current tunnel address, the PC publishes only that address, signed, to a private channel with a random name on ntfy.sh (<a href="https://ntfy.sh/docs/privacy/">ntfy privacy policy</a>). No personal data is published. Requests over the internet require both the secret access key and the device key. Internet mode is off by default and can be turned off at any time.</p>
 
+<h2>Weather on the island (optional)</h2>
+<p>If you turn on “Weather” in the island settings of the Windows program (off by default) and enter a city, the program sends the city name to the Open-Meteo service (geocoding-api.open-meteo.com) every 30 minutes, and then that city's coordinates rounded to 0.01° (api.open-meteo.com) to get the current temperature. Nothing else is sent: not your address, phone data or any identifiers. Open-Meteo sees your PC's IP address, like any website. Turn “Weather” off and the requests stop.</p>
+
 <h2>Permissions</h2>
 <ul>
 <li><b>Internet, network and Wi-Fi state</b> — to find and connect to your PC.</li>
 <li><b>Wake lock / Wi-Fi low-latency</b> — to keep the touchpad smooth while it is open.</li>
 <li><b>Vibration</b> — for haptic feedback.</li>
+<li><b>Notification access</b> (special access in Android settings) — only if you turn on “Notifications on PC”.</li>
+<li><b>Show notifications</b> (Android 13+) and a <b>connected-device foreground service</b> — only if you turn on “Keep connection with PC” (off by default). The service talks only to the PC you paired, so that files you send from that PC and its commands reach the phone while Remokey is closed. It shows a silent notification with “Disconnect”, sends nothing to the developer or third parties, and starts again after a reboot only if you left it on.</li>
+<li><b>Visibility of apps with a launcher icon</b> — so that you can pick apps (Telegram, WhatsApp…) for “Notifications on PC”. The list stays on the phone and is never sent to the PC or the internet.</li>
+<li><b>User-initiated file transfer jobs</b> — so that a file from your PC keeps downloading after you close the app (Android shows the transfer while it runs).</li>
 </ul>
-<p>The app does not request location, contacts, camera, microphone or storage permissions.</p>
+<p>Panel background: your own picture, GIF or video is chosen only with Android's system photo picker (no media permissions); a copy is kept in the app's private storage and never leaves the phone. Incoming calls are shown on the PC only from the call notification, while “Notifications on PC” is on; “Decline” presses the notification's own button. Remokey does not read the call log or phone state.</p>
+<p>The app does not request location, contacts, SMS, call log, camera, microphone or storage permissions. Voice input uses Android's own speech recognition window; QR scanning uses Google's scanner screen.</p>
 
 <h2>Children</h2>
 <p>The app is not directed at children under 13.</p>
@@ -61,12 +75,13 @@
 
 <section id="uk">
 <h1>Remokey — Політика конфіденційності</h1>
-<p class="muted">Розробник: GG-Di5B · Набуває чинності: 19 листопада 2026</p>
+<p class="muted">Розробник: GG-Di5B · Набуває чинності: 7 грудня 2026 (версія 2.7.0)</p>
 
 <p>Remokey (застосунок Android <code>com.ggdi5b.remokey</code> і програма для Windows Remokey.exe) дозволяє керувати власним комп'ютером з телефона. Тут пояснено, з якими даними працює застосунок.</p>
 
-<h2>Ми не збираємо ваші дані</h2>
-<p>У застосунку немає акаунтів, аналітики, реклами і відстеження. Розробник не має сервера, який отримує ваші дані, і не збирає, не зберігає, не продає й не передає персональну інформацію.</p>
+<h2>Розробник не збирає ваші дані</h2>
+<p>У застосунку немає акаунтів, реклами і відстеження, розробник не веде власної аналітики (службову статистику QR-сканера Google описано нижче). Розробник не має сервера, який отримує ваші дані, і не збирає, не зберігає, не продає й не передає персональну інформацію.</p>
+<p><b>Google ML Kit (сканування QR).</b> Якщо ви вибираєте «Сканувати QR з екрана ПК», сканер надають сервіси Google Play (Google Code Scanner): Google показує власний екран камери, а Remokey отримує лише текст коду. Бібліотека Google надсилає Google технічну діагностику роботи сканера (модель пристрою, версії Android і застосунку, чи вдалося сканування, швидкодія). Вмісту QR-коду і кадрів камери там немає. Підключення за PIN сканер не використовує. Див. <a href="https://policies.google.com/privacy">Політику конфіденційності Google</a>.</p>
 
 <h2>Дані, що лишаються між телефоном і вашим ПК</h2>
 <ul>
@@ -74,6 +89,11 @@
 <li><b>Команди і вміст, які ви надсилаєте</b>: рухи миші і клавіатура, текст, буфер обміну, файли, зображення екрана, зображення з вебкамери ПК, звук ПК, показники системи, «зараз грає». Усе це йде напряму між телефоном і вашим ПК у локальній мережі.</li>
 <li><b>Вебкамера ПК</b>: перегляд вимкнений за замовчуванням і вмикається лише в програмі для Windows на самому ПК. Поки телефон дивиться, на ПК з'являється сповіщення. Зображення з камери не записуються і не зберігаються.</li>
 <li><b>Файли</b>, завантажені з ПК, зберігаються в папці телефона «Download/Remokey». Файли, які ви надсилаєте, зберігаються на ПК.</li>
+<li><b>Віджет і плитки в шторці</b> не працюють, доки ви не налаштуєте їх у застосунку. Адреса ПК і ключ пристрою для них зберігаються лише на телефоні, зашифровані ключем Android Keystore.</li>
+<li><b>Спільний буфер обміну.</b> Текст, скопійований на ПК, автоматично потрапляє в буфер телефона лише з увімкненими «Сповіщеннями на ПК» і правом «Буфер обміну» (за замовчуванням увімкнено лише для першого підключення телефона; вимикається в налаштуваннях острова). З телефона на ПК текст іде лише вашою дією: кнопка або плитка «Буфер на ПК», кнопка в сповіщенні «Тримати зв'язок» або «Поділитися → Remokey».</li>
+<li><b>Іконки програм</b> — з програм, вибраних для «Сповіщень на ПК», не частіше разу на годину для кожної (маленька картинка 64×64), щоб острів на ПК показував справжні іконки. На ПК — лише в пам'яті.</li>
+<li><b>Коди підтвердження</b> — якщо в сповіщенні вибраної програми є код (4–8 цифр поруч зі словом «код»), телефон надсилає його окремим полем, а текст сповіщення замінює на «Код ••••». ПК тримає код лише в пам'яті до 10 хвилин, не пише в журнал і в історію буфера; заблокований ПК код не приймає. Вимикається на острові ПК («Події → Коди з повідомлень»).</li>
+<li><b>Сповіщення на ПК</b> вимкнені за замовчуванням. Лише якщо ви їх увімкнете, дасте доступ до сповіщень в Android і виберете програми, на ваш ПК надсилаються назва програми, заголовок і текст сповіщень з цих програм, заряд телефона і (за бажанням) назва та виконавець музики, що грає. Банківські програми і коди підтвердження не надсилаються, поки ви окремо цього не дозволите. На ПК вони зберігаються лише в пам'яті (до 50, на диск не записуються), а якщо ПК заблокований — текст не зберігається зовсім. З ПК можна відповісти, змахнути сповіщення, керувати музикою або змусити телефон задзвонити («Знайти телефон»). «Вимкнути все» стирає налаштування, вибрані програми і ключ.</li>
 </ul>
 
 <h2>Як захищено підключення</h2>
@@ -88,13 +108,21 @@
 <h2>Необов'язковий режим «через інтернет»</h2>
 <p>Якщо ви увімкнете «Доступ через інтернет» у програмі для Windows, трафік іде по HTTPS від телефона до Cloudflare, а далі — зашифрованим тунелем (cloudflared) від Cloudflare до вашого ПК (<a href="https://www.cloudflare.com/privacypolicy/">політика Cloudflare</a>). З'єднання HTTPS закінчується в Cloudflare, але вміст лишається зашифрованим ключем пристрою на всьому шляху від телефона до ПК (див. вище), тож Cloudflare не може його прочитати чи змінити. Технічно Cloudflare бачить лише службові відомості: коли і скільки даних передається та тип команди. Щоб телефон знайшов поточну адресу тунелю, ПК публікує лише цю адресу, з підписом, у приватний канал із випадковою назвою на ntfy.sh (<a href="https://ntfy.sh/docs/privacy/">політика ntfy</a>). Персональні дані не публікуються. Запити через інтернет вимагають і секретний ключ доступу, і ключ пристрою. Режим вимкнено за замовчуванням, його можна вимкнути будь-коли.</p>
 
+<h2>Погода на острові (необов'язково)</h2>
+<p>Якщо ви ввімкнете «Погода» в налаштуваннях острова програми для Windows (за замовчуванням вимкнено) і вкажете місто, програма раз на 30 хвилин надсилає назву міста сервісу Open-Meteo (geocoding-api.open-meteo.com), а потім — округлені до 0,01° координати цього міста (api.open-meteo.com), щоб отримати поточну температуру. Більше нічого не надсилається: ні ваша адреса, ні дані телефона, ні ідентифікатори. Open-Meteo бачить IP-адресу вашого ПК, як будь-який вебсайт. Вимкніть «Погода» — запити припиняться.</p>
+
 <h2>Дозволи</h2>
 <ul>
 <li><b>Інтернет, стан мережі і Wi-Fi</b> — щоб знайти ПК і підключитися до нього.</li>
 <li><b>Блокування сну / Wi-Fi з низькою затримкою</b> — щоб тачпад працював плавно, поки він відкритий.</li>
 <li><b>Вібрація</b> — тактильний відгук.</li>
+<li><b>Доступ до сповіщень</b> (спеціальний доступ у налаштуваннях Android) — лише якщо ви ввімкнете «Сповіщення на ПК».</li>
+<li><b>Показ сповіщень</b> (Android 13+) і <b>служба зв'язку з пристроєм</b> (foreground service connectedDevice) — лише якщо ви ввімкнете «Тримати зв'язок із ПК» (за замовчуванням вимкнено). Служба працює лише з вашим спареним ПК, щоб файли, які ви надсилаєте з нього, і його команди доходили з закритим Remokey. Вона показує тихе сповіщення з кнопкою «Відключити», нічого не надсилає розробнику чи третім особам і після перезавантаження вмикається знову, лише якщо ви її не вимкнули.</li>
+<li><b>Видимість програм з іконкою на екрані</b> — щоб ви могли вибрати програми (Telegram, WhatsApp…) для «Сповіщень на ПК». Список лишається на телефоні й ніколи не надсилається на ПК чи в інтернет.</li>
+<li><b>Передача файлів, запущена вами</b> — щоб файл з ПК довантажився, навіть коли ви закрили застосунок (на час передачі Android показує її).</li>
 </ul>
-<p>Застосунок не запитує доступ до місцезнаходження, контактів, камери, мікрофона чи пам'яті.</p>
+<p>Фон панелі: власна картинка, GIF чи відео вибирається лише системним вибором фото Android (без дозволів на медіа); копія зберігається у приватному сховищі застосунку і нікуди не надсилається. Вхідні дзвінки показуються на ПК лише зі сповіщення про дзвінок, поки «Сповіщення на ПК» увімкнено; «Відхилити» натискає кнопку самого сповіщення. Журнал дзвінків і стан телефона Remokey не читає.</p>
+<p>Застосунок не запитує доступ до місцезнаходження, контактів, SMS, журналу дзвінків, камери, мікрофона чи пам'яті. Голосове введення — через вікно розпізнавання мовлення самого Android; QR — через екран сканера Google.</p>
 
 <h2>Діти</h2>
 <p>Застосунок не призначений для дітей до 13 років.</p>
