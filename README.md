@@ -6,7 +6,7 @@ Control your Windows PC from your Android phone: volume, media, touchpad & keybo
 
 ## Download
 - **Windows 10/11 program:** [latest release](https://github.com/ggdi5bapp-rgb/remokey/releases/latest) → `Remokey.exe`
-- **Android app:** Google Play (in testing now — public release coming soon)
+- **Android app:** [Google Play](https://play.google.com/store/apps/details?id=com.ggdi5b.remokey)
 
 ## Features
 - **Touchpad & keyboard** — smooth mouse, hotkeys, typing in any language
@@ -39,7 +39,7 @@ Contact: gg.di5b.app@gmail.com
 
 Управляйте компьютером с Windows с телефона на Android: громкость, медиа, тачпад и клавиатура, экран, файлы, программы и питание — по Wi-Fi или через интернет.
 
-**Скачать:** программа для ПК — [последний релиз](https://github.com/ggdi5bapp-rgb/remokey/releases/latest) (`Remokey.exe`); приложение — в Google Play (сейчас в тестировании).
+**Скачать:** программа для ПК — [последний релиз](https://github.com/ggdi5bapp-rgb/remokey/releases/latest) (`Remokey.exe`); приложение — в [Google Play](https://play.google.com/store/apps/details?id=com.ggdi5b.remokey).
 
 **Возможности:** тачпад и клавиатура · экран ПК со звуком (точное касание или тачпад, настоящий курсор) · громкость, микрофон, микшер, музыка · файлы в обе стороны до 2 ГБ и общий буфер · остров на ПК — уведомления, музыка, полка файлов, показатели · режим панели — поставьте телефон на бок · питание, таймер, Wake-on-LAN · подключение по QR, несколько ПК, светлая и тёмная тема.
 
