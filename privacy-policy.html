@@ -15,13 +15,15 @@
 
 <section id="en">
 <h1>Remokey — Privacy Policy</h1>
-<p class="muted">Developer: GG-Di5B · Effective date: 13 December 2026 (version 2.7.1)</p>
+<p class="muted">Developer: GG-Di5B · Effective date: 17 December 2026 (version 2.7.2)</p>
 
 <p>Remokey (Android app <code>com.ggdi5b.remokey</code> and the companion Windows program Remokey.exe) lets you control your own computer from your phone. This policy explains what data the app handles.</p>
 
 <h2>The developer does not collect your data</h2>
 <p>The app has no accounts, no advertising and no tracking, and the developer runs no analytics of its own (the diagnostics of the Google QR scanner are described below). The developer does not run any server that receives your data and does not collect, store, sell or share personal information.</p>
 <p><b>Google ML Kit (QR scanning).</b> If you choose “Scan QR from the PC screen”, the scanner is provided by Google Play services (Google Code Scanner): Google shows its own camera screen and Remokey receives only the text of the code. The Google library sends Google technical diagnostics about the scanner (device model, Android and app version, whether a scan succeeded, performance). The content of the QR code and camera images are not part of it. Connecting with a PIN does not use the scanner. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<p><b>Rating prompt.</b> After several successful connections the app may show Google Play's standard rating window (In-App Review). Your rating and review go directly to Google Play; Remokey does not receive them.</p>
 
 <h2>Data that stays between your phone and your PC</h2>
 <ul>
@@ -51,7 +53,10 @@
 <p>If you turn on “Internet access” in the Windows program, traffic travels over HTTPS from your phone to Cloudflare and then through an encrypted tunnel (cloudflared) from Cloudflare to your PC (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>). The HTTPS connection ends at Cloudflare, but the content stays encrypted with the device key all the way from the phone to the PC (see above), so Cloudflare cannot read or alter it. Cloudflare can technically see only metadata: when and how much data is transferred and the type of command. To let the phone find the current tunnel address, the PC publishes only that address, signed, to a private channel with a random name on ntfy.sh (<a href="https://ntfy.sh/docs/privacy/">ntfy privacy policy</a>). No personal data is published. Requests over the internet require both the secret access key and the device key. Internet mode is off by default and can be turned off at any time.</p>
 
 <h2>Weather on the island (optional)</h2>
-<p>If you turn on “Weather” in the island settings of the Windows program (off by default) and enter a city, the program sends the city name and the two-letter interface language to the Open-Meteo service (geocoding-api.open-meteo.com) to find the city, and then every 30 minutes that city's coordinates rounded to 0.01° (api.open-meteo.com) to get the temperature and a two-day forecast. Nothing else is sent: not your address, phone data or any identifiers. Open-Meteo sees your PC's IP address, like any website. Turn “Weather” off and the requests stop.</p>
+<p>If you turn on “Weather” in the island settings of the Windows program (off by default) and enter a city, the program sends the city name and the two-letter interface language to the Open-Meteo service (geocoding-api.open-meteo.com) to find the city, and then every 30 minutes that city's coordinates rounded to 0.01° (api.open-meteo.com) to get the temperature, an hourly forecast for 48 hours and a 7-day forecast. Nothing else is sent: not your address, phone data or any identifiers. Open-Meteo sees your PC's IP address, like any website. Turn “Weather” off and the requests stop.</p>
+
+<h2>Updates for the Windows program (GitHub)</h2>
+<p>Once a day (and about a minute after start) the Remokey PC program contacts GitHub (api.github.com, the releases page github.com/ggdi5bapp-rgb/remokey) to check whether a newer version exists and, if so, to download its file and signature. We send no data about you or your PC in this request (no version, identifiers, language or cookies); like any website, GitHub only sees your IP address and an ordinary technical request, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's own privacy statement</a>. An update is installed only after you click “Update” and only with the developer's digital signature, and the check can be turned off in Settings with the “Check for updates on GitHub” switch.</p>
 
 <h2>Lock screen and UAC access (Windows, optional)</h2>
 <p>The switch “Lock screen and UAC access” in the Windows program is off by default. Turning it on installs the “Remokey Service” on your PC (Windows asks for administrator confirmation); turning it off removes it. The service lets a paired phone see and control the Windows lock screen, UAC prompts and Ctrl+Alt+Del through the same encrypted connection. It works only on your PC: it opens no network port, talks only to the Remokey program it was enabled from (over a local Windows channel) and sends nothing to the developer or third parties. What you type there (for example your Windows PIN) is not written anywhere; the service log (%ProgramData%\Remokey\service.log) contains only technical service events.</p>
@@ -80,13 +85,15 @@
 
 <section id="uk">
 <h1>Remokey — Політика конфіденційності</h1>
-<p class="muted">Розробник: GG-Di5B · Набуває чинності: 13 грудня 2026 (версія 2.7.1)</p>
+<p class="muted">Розробник: GG-Di5B · Набуває чинності: 17 грудня 2026 (версія 2.7.2)</p>
 
 <p>Remokey (застосунок Android <code>com.ggdi5b.remokey</code> і програма для Windows Remokey.exe) дозволяє керувати власним комп'ютером з телефона. Тут пояснено, з якими даними працює застосунок.</p>
 
 <h2>Розробник не збирає ваші дані</h2>
 <p>У застосунку немає акаунтів, реклами і відстеження, розробник не веде власної аналітики (службову статистику QR-сканера Google описано нижче). Розробник не має сервера, який отримує ваші дані, і не збирає, не зберігає, не продає й не передає персональну інформацію.</p>
 <p><b>Google ML Kit (сканування QR).</b> Якщо ви вибираєте «Сканувати QR з екрана ПК», сканер надають сервіси Google Play (Google Code Scanner): Google показує власний екран камери, а Remokey отримує лише текст коду. Бібліотека Google надсилає Google технічну діагностику роботи сканера (модель пристрою, версії Android і застосунку, чи вдалося сканування, швидкодія). Вмісту QR-коду і кадрів камери там немає. Підключення за PIN сканер не використовує. Див. <a href="https://policies.google.com/privacy">Політику конфіденційності Google</a>.</p>
+
+<p><b>Запит оцінки.</b> Після кількох вдалих підключень застосунок може показати стандартне вікно оцінки Google Play (In-App Review). Ваша оцінка й відгук ідуть безпосередньо в Google Play; Remokey їх не отримує.</p>
 
 <h2>Дані, що лишаються між телефоном і вашим ПК</h2>
 <ul>
@@ -116,7 +123,10 @@
 <p>Якщо ви увімкнете «Доступ через інтернет» у програмі для Windows, трафік іде по HTTPS від телефона до Cloudflare, а далі — зашифрованим тунелем (cloudflared) від Cloudflare до вашого ПК (<a href="https://www.cloudflare.com/privacypolicy/">політика Cloudflare</a>). З'єднання HTTPS закінчується в Cloudflare, але вміст лишається зашифрованим ключем пристрою на всьому шляху від телефона до ПК (див. вище), тож Cloudflare не може його прочитати чи змінити. Технічно Cloudflare бачить лише службові відомості: коли і скільки даних передається та тип команди. Щоб телефон знайшов поточну адресу тунелю, ПК публікує лише цю адресу, з підписом, у приватний канал із випадковою назвою на ntfy.sh (<a href="https://ntfy.sh/docs/privacy/">політика ntfy</a>). Персональні дані не публікуються. Запити через інтернет вимагають і секретний ключ доступу, і ключ пристрою. Режим вимкнено за замовчуванням, його можна вимкнути будь-коли.</p>
 
 <h2>Погода на острові (необов'язково)</h2>
-<p>Якщо ви ввімкнете «Погода» в налаштуваннях острова програми для Windows (за замовчуванням вимкнено) і вкажете місто, програма надсилає назву міста і дволітерний код мови інтерфейсу сервісу Open-Meteo (geocoding-api.open-meteo.com), щоб знайти місто, а потім раз на 30 хвилин — округлені до 0,01° координати цього міста (api.open-meteo.com), щоб отримати температуру і прогноз на два дні. Більше нічого не надсилається: ні ваша адреса, ні дані телефона, ні ідентифікатори. Open-Meteo бачить IP-адресу вашого ПК, як будь-який вебсайт. Вимкніть «Погода» — запити припиняться.</p>
+<p>Якщо ви ввімкнете «Погода» в налаштуваннях острова програми для Windows (за замовчуванням вимкнено) і вкажете місто, програма надсилає назву міста і дволітерний код мови інтерфейсу сервісу Open-Meteo (geocoding-api.open-meteo.com), щоб знайти місто, а потім раз на 30 хвилин — округлені до 0,01° координати цього міста (api.open-meteo.com), щоб отримати температуру, погодинний прогноз на 48 годин і прогноз на 7 днів. Більше нічого не надсилається: ні ваша адреса, ні дані телефона, ні ідентифікатори. Open-Meteo бачить IP-адресу вашого ПК, як будь-який вебсайт. Вимкніть «Погода» — запити припиняться.</p>
+
+<h2>Оновлення програми для Windows (GitHub)</h2>
+<p>Програма Remokey для ПК раз на добу (і приблизно через хвилину після запуску) звертається до GitHub (api.github.com, сторінка випусків github.com/ggdi5bapp-rgb/remokey), щоб дізнатися, чи є новіша версія, і за наявності — завантажити її файл і підпис. Ми не надсилаємо в цьому запиті жодних даних про вас чи ваш ПК (ні версії, ні ідентифікаторів, ні мови, ні cookies); GitHub, як і будь-який сайт, бачить лише IP-адресу та звичайний технічний запит — відповідно до <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">власної політики конфіденційності GitHub</a>. Оновлення встановлюється лише після вашого натискання «Оновити» і лише з цифровим підписом розробника, а перевірку можна вимкнути в налаштуваннях перемикачем «Перевіряти оновлення на GitHub».</p>
 
 <h2>Доступ до екрана блокування і UAC (Windows, необов'язково)</h2>
 <p>Перемикач «Доступ до екрана блокування і UAC» у програмі для Windows за замовчуванням вимкнено. Увімкнення встановлює на ПК службу «Remokey Service» (Windows просить підтвердження адміністратора), вимкнення — видаляє її. Служба дає спареному телефону бачити й керувати екраном блокування Windows, вікнами UAC і Ctrl+Alt+Del через те саме зашифроване з'єднання. Вона працює лише на вашому ПК: не відкриває мережевих портів, спілкується лише з тією програмою Remokey, з якої її ввімкнули (локальним каналом Windows), і нічого не надсилає розробнику чи третім особам. Те, що ви там вводите (напр. PIN Windows), ніде не записується; журнал служби (%ProgramData%\Remokey\service.log) містить лише службові події.</p>
